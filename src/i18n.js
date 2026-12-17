@@ -1,0 +1,226 @@
+export function getLocaleFromPath(pathname = "/") {
+  const segments = pathname.toLowerCase().split("/").filter(Boolean);
+  if (segments.includes("jpn") || segments.includes("ja")) {
+    return "ja";
+  }
+  return "vi";
+}
+
+export function getPathForLocale(locale) {
+  return locale === "ja" ? "/jpn" : "/vn";
+}
+
+export const COPY = {
+  vi: {
+    htmlLang: "vi",
+    docTitle: "Khoa & Ngân — Thiệp Mời Đám Cưới · 23.01.2027",
+    monogram: "K & N",
+    coupleNames: {
+      first: "Khoa",
+      amp: "&",
+      second: "Ngân",
+      sub: "",
+    },
+    dateShort: "23 · 01 · 2027",
+    cover: {
+      invitationLine: "Trân trọng kính mời",
+      venueLine: "Đại Hỷ Palace · TP. Hồ Chí Minh",
+      openBtn: "Mở thiệp mời",
+      openHint: "Chạm vào dấu sáp hoặc nút để mở thiệp",
+      cornerLabel: "Hoa trang trí góc thiệp",
+    },
+    topbar: {
+      backToCover: "Về bìa thiệp",
+      musicOn: "Tắt nhạc nền",
+      musicOff: "Bật nhạc nền",
+      langLabel: "Chọn ngôn ngữ hiển thị",
+    },
+    hero: {
+      groomRole: "Chú Rể",
+      groomName: "ĐÔNG KHOA",
+      brideRole: "Cô Dâu",
+      brideName: "HỒNG NGÂN",
+      arcText: "TRĂM NĂM HẠNH PHÚC",
+      photoAlt: "Khoa và Ngân rạng rỡ trong ngày trọng đại",
+      subline: "Trân trọng kính mời bạn đến chung vui cùng chúng mình",
+      rsvpCta: "Xác nhận tham dự",
+    },
+    story: {
+      titleLine1: "Một hành trình,",
+      titleItalic: "ngàn khoảnh khắc.",
+      body: "Có những điều giản dị nhưng trở thành điều quý giá nhất trong đời. Cảm ơn bạn đã luôn đồng hành và chứng kiến tình yêu của chúng mình. Sự hiện diện của bạn trong buổi tối đặc biệt này là món quà ấm áp nhất mà Khoa và Ngân hằng mong đợi.",
+      signaturePrefix: "Thương mến,",
+      signatureNames: "Khoa & Ngân",
+    },
+    details: {
+      scheduleHeading: "TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:",
+      timeMain: "18:00",
+      weekday: "THỨ BẢY",
+      day: "23",
+      month: "THÁNG 01",
+      year: "2027",
+      lunarNote: "(Tức ngày 16 tháng 12 năm Bính Ngọ)",
+      ceremonyLabel: "KHAI TIỆC",
+      calendarTitle: "Tháng 01 / 2027",
+      weekdays: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+      photoAlt: "Không gian tiệc cưới ấm cúng với hoa tươi và ánh nến",
+      venueHeading: "Địa điểm tổ chức",
+      venueLabel: "NHÀ HÀNG TIỆC CƯỚI",
+      venueValue: "Đại Hỷ Palace",
+      venueSub: "156 Lý Chiêu Hoàng, Phường Bình Phú, TP. Hồ Chí Minh",
+      welcomeNote: "Đón khách từ 17:30 · Khai tiệc lúc 18:00",
+      mapBtn: "Xem chỉ đường trên bản đồ",
+    },
+    countdown: {
+      titleLine1: "Đếm ngược đến",
+      titleItalic: "ngày hạnh phúc",
+      units: {
+        days: "Ngày",
+        hours: "Giờ",
+        minutes: "Phút",
+        seconds: "Giây",
+      },
+    },
+    gallery: {
+      titleLine1: "Những điều",
+      titleItalic: "thương nhớ.",
+      caption: "Những khung hình lưu giữ hành trình bên nhau",
+      alts: [
+        "Khoảnh khắc hạnh phúc của đôi uyên ương",
+        "Nụ cười rạng rỡ trong nắng chiều",
+        "Cái nắm tay dịu dàng ngày chung đôi",
+      ],
+    },
+    rsvp: {
+      titleLine1: "Sự hiện diện của bạn",
+      titleItalic: "là niềm vinh hạnh của chúng mình.",
+      note: "Vui lòng gửi phản hồi trước ngày 15.01.2027 để chúng mình chuẩn bị đón tiếp chu đáo nhất.",
+      nameLabel: "Họ và tên",
+      namePlaceholder: "Nhập tên của bạn",
+      attendanceLabel: "Bạn sẽ tham dự chứ?",
+      attendanceYes: "Có, mình sẽ tham dự",
+      attendanceNo: "Rất tiếc, mình không thể đến",
+      guestsLabel: "Số lượng khách",
+      guestCountUnit: "người",
+      messageLabel: "Lời chúc gửi đến đôi uyên ương",
+      messagePlaceholder: "Gửi đôi lời yêu thương đến Khoa & Ngân...",
+      submitBtn: "Gửi xác nhận tham dự",
+      successTitle: "Cảm ơn bạn thật nhiều!",
+      successDesc:
+        "Chúng mình đã ghi nhận phản hồi của bạn và rất mong được đón tiếp.",
+      successDeclinedDesc:
+        "Chúng mình đã ghi nhận phản hồi của bạn. Tuy lỡ hẹn lần này nhưng luôn trân trọng tình cảm của bạn.",
+      editBtn: "Chỉnh sửa phản hồi",
+    },
+    footer: {
+      note: "Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình",
+      backToTop: "Lên đầu trang",
+    },
+  },
+  ja: {
+    htmlLang: "ja",
+    docTitle: "Khoa & Ngân — 結婚式のご案内 · 2027.01.23",
+    monogram: "K & N",
+    coupleNames: {
+      first: "Khoa",
+      amp: "&",
+      second: "Ngân",
+      sub: "コア ＆ ガン",
+    },
+    dateShort: "2027 · 01 · 23",
+    cover: {
+      invitationLine: "謹んでご案内申し上げます",
+      venueLine: "Dai Hy Palace · ホーチミン市",
+      openBtn: "招待状を開く",
+      openHint: "封蝋またはボタンをクリックして招待状を開きます",
+      cornerLabel: "招待状の装飾花",
+    },
+    topbar: {
+      backToCover: "表紙へ戻る",
+      musicOn: "BGMをオフにする",
+      musicOff: "BGMをオンにする",
+      langLabel: "表示言語を切り替え",
+    },
+    hero: {
+      groomRole: "新郎",
+      groomName: "KHOA",
+      brideRole: "新婦",
+      brideName: "NGÂN",
+      arcText: "永遠の愛を誓って",
+      photoAlt: "幸せな笑顔で乾杯する新郎新婦",
+      subline: "大切な皆様とともに、この特別な日を祝えますことを心より願っております",
+      rsvpCta: "ご出欠を返信する",
+    },
+    story: {
+      titleLine1: "ひとつの旅、",
+      titleItalic: "幾千の瞬間。",
+      body: "何気ない日常の積み重ねが、人生でかけがえのない宝物になりました。これまで温かく見守り支えてくださった皆様に、心より感謝申し上げます。特別なこの一日を、ぜひ皆様とご一緒に過ごせましたら幸いです。",
+      signaturePrefix: "愛と感謝を込めて、",
+      signatureNames: "Khoa & Ngân（コア＆ガン）",
+    },
+    details: {
+      scheduleHeading: "披露宴開宴時刻のご案内：",
+      timeMain: "18:00",
+      weekday: "土曜日",
+      day: "23",
+      month: "1月",
+      year: "2027",
+      lunarNote: "（旧暦 2026年12月16日・丙午年）",
+      ceremonyLabel: "開宴時間",
+      calendarTitle: "2027年 01月",
+      weekdays: ["月", "火", "水", "木", "金", "土", "日"],
+      photoAlt: "花とキャンドルに彩られた温かな披露宴会場の様子",
+      venueHeading: "会場のご案内",
+      venueLabel: "披露宴会場",
+      venueValue: "Dai Hy Palace",
+      venueSub: "156 Lý Chiêu Hoàng, Phường Bình Phú, ホーチミン市（ベトナム）",
+      welcomeNote: "受付開始 17:30 · 開宴 18:00",
+      mapBtn: "Googleマップで場所を見る",
+    },
+    countdown: {
+      titleLine1: "幸せな一日への",
+      titleItalic: "カウントダウン",
+      units: {
+        days: "日",
+        hours: "時間",
+        minutes: "分",
+        seconds: "秒",
+      },
+    },
+    gallery: {
+      titleLine1: "心に刻まれた",
+      titleItalic: "愛おしい瞬間。",
+      caption: "これまでの歩みから大切な数枚をお届けします",
+      alts: [
+        "幸せに包まれたお二人の写真",
+        "柔らかな陽光の中の笑顔",
+        "未来へ踏み出す穏やかな手と手",
+      ],
+    },
+    rsvp: {
+      titleLine1: "皆様のご臨席を",
+      titleItalic: "心よりお待ち申し上げております。",
+      note: "準備の都合上、2027年1月15日までにご出欠をお知らせいただけますと幸いです。",
+      nameLabel: "お名前",
+      namePlaceholder: "フルネームをご入力ください",
+      attendanceLabel: "ご出欠",
+      attendanceYes: "出席します",
+      attendanceNo: "欠席します",
+      guestsLabel: "ご出席人数",
+      guestCountUnit: "名",
+      messageLabel: "お祝いのメッセージ",
+      messagePlaceholder: "新郎新婦へ温かいメッセージをお寄せください…",
+      submitBtn: "ご出欠を送信する",
+      successTitle: "ご返信ありがとうございます",
+      successDesc:
+        "ご回答を承りました。当日お会いできますことを心より楽しみにしております。",
+      successDeclinedDesc:
+        "ご回答を承りました。今回はお会いできず残念ですが、温かいお心遣いに深く感謝いたします。",
+      editBtn: "回答内容を修正する",
+    },
+    footer: {
+      note: "私たちの物語の一部となってくださりありがとうございます",
+      backToTop: "トップへ戻る",
+    },
+  },
+};
