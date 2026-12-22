@@ -1,2 +1,4 @@
 .agent
 .agents
+.env
+.env*.local

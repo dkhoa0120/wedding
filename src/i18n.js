@@ -85,6 +85,10 @@ export const COPY = {
       titleLine1: "Những điều",
       titleItalic: "thương nhớ.",
       caption: "Những khung hình lưu giữ hành trình bên nhau",
+      carouselLabel: "Thư viện ảnh kỷ niệm",
+      prevLabel: "Ảnh trước",
+      nextLabel: "Ảnh tiếp theo",
+      photoAltFallback: "Khoảnh khắc kỷ niệm",
       alts: [
         "Khoảnh khắc hạnh phúc của đôi uyên ương",
         "Nụ cười rạng rỡ trong nắng chiều",
@@ -105,6 +109,9 @@ export const COPY = {
       messageLabel: "Lời chúc gửi đến đôi uyên ương",
       messagePlaceholder: "Gửi đôi lời yêu thương đến Khoa & Ngân...",
       submitBtn: "Gửi xác nhận tham dự",
+      submittingBtn: "Đang gửi xác nhận...",
+      submitError:
+        "Không thể gửi xác nhận lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.",
       successTitle: "Cảm ơn bạn thật nhiều!",
       successDesc:
         "Chúng mình đã ghi nhận phản hồi của bạn và rất mong được đón tiếp.",
@@ -191,6 +198,10 @@ export const COPY = {
       titleLine1: "心に刻まれた",
       titleItalic: "愛おしい瞬間。",
       caption: "これまでの歩みから大切な数枚をお届けします",
+      carouselLabel: "思い出フォトギャラリー",
+      prevLabel: "前の写真",
+      nextLabel: "次の写真",
+      photoAltFallback: "思い出の写真",
       alts: [
         "幸せに包まれたお二人の写真",
         "柔らかな陽光の中の笑顔",
@@ -211,6 +222,9 @@ export const COPY = {
       messageLabel: "お祝いのメッセージ",
       messagePlaceholder: "新郎新婦へ温かいメッセージをお寄せください…",
       submitBtn: "ご出欠を送信する",
+      submittingBtn: "送信中...",
+      submitError:
+        "現在送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。",
       successTitle: "ご返信ありがとうございます",
       successDesc:
         "ご回答を承りました。当日お会いできますことを心より楽しみにしております。",

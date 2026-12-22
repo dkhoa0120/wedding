@@ -6,6 +6,8 @@ import {
   ArrowUpRight,
   Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   MapPin,
   Music2,
@@ -14,6 +16,7 @@ import {
 } from "lucide-react";
 import weddingMusicUrl from "./audio/lothuongnhau.mp3";
 import daihyImg from "./photo/daihy.png";
+import mainImg from "./photo/main-wedding.png";
 import { COPY, getLocaleFromPath, getPathForLocale } from "./i18n";
 import {
   CornerFlower,
@@ -37,6 +40,15 @@ const JAN_2027_CELLS = [
   ...Array(4).fill(null),
   ...Array.from({ length: 31 }, (_, idx) => idx + 1),
 ];
+
+function getCircularOffset(index, activeIndex, total) {
+  if (total <= 1) return 0;
+  let diff = index - activeIndex;
+  const half = total / 2;
+  if (diff > half) diff -= total;
+  if (diff < -half) diff += total;
+  return diff;
+}
 
 const AMBIENT_STARS = [
   { top: "7%", left: "9%", size: 2, delay: "0s" },
@@ -72,7 +84,11 @@ function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [form, setForm] = useState({
     name: "",
     attendance: "yes",
@@ -93,6 +109,7 @@ function App() {
   const rafHeroRef = useRef(null);
   const audioRef = useRef(null);
   const userPausedRef = useRef(false);
+  const swipeStartXRef = useRef(null);
 
   const t = COPY[locale];
 
@@ -159,6 +176,17 @@ function App() {
       window.removeEventListener("keydown", unlockOnGesture);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpened || carouselPaused || PHOTOS.length <= 1) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    const id = window.setInterval(() => {
+      setActivePhoto((prev) => (prev + 1) % PHOTOS.length);
+    }, 2000);
+    return () => window.clearInterval(id);
+  }, [isOpened, carouselPaused, activePhoto]);
 
   useEffect(() => {
     return () => {
@@ -244,10 +272,93 @@ function App() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const sendMessage = async (msj) => {
+    try {
+      const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+      const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+      if (!botToken || !chatId) {
+        throw new Error("Missing Telegram env configuration");
+      }
+
+      const res = await fetch(
+        `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(
+          msj
+        )}`
+      );
+      if (!res.ok) {
+        throw new Error(`Telegram request failed (${res.status})`);
+      }
+      return true;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim()) return;
-    setSent(true);
+    const guestName = form.name.trim();
+    if (!guestName || submitting) return;
+
+    setSubmitting(true);
+    setSubmitError("");
+
+    const attendanceText =
+      form.attendance === "yes" ? "Sẽ tham dự" : "Không thể tham dự";
+    const guestLine =
+      form.attendance === "yes" ? `\nSố lượng khách: ${form.guests} người` : "";
+    const noteText = form.message.trim() || "(Không có lời nhắn)";
+
+    const msj = [
+      "💌 XÁC NHẬN THAM DỰ THIỆP CƯỚI (Khoa & Ngân)",
+      `Khách mời: ${guestName}`,
+      `Trạng thái: ${attendanceText}${guestLine}`,
+      `Lời chúc: ${noteText}`,
+      `Ngôn ngữ xem thiệp: ${locale === "ja" ? "JPN" : "VN"}`,
+    ].join("\n");
+
+    const ok = await sendMessage(msj);
+    setSubmitting(false);
+
+    if (ok) {
+      setSent(true);
+    } else {
+      setSubmitError(t.rsvp.submitError);
+    }
+  };
+
+  const totalPhotos = PHOTOS.length;
+
+  const showPrevPhoto = () => {
+    setActivePhoto((prev) => (prev - 1 + totalPhotos) % totalPhotos);
+  };
+
+  const showNextPhoto = () => {
+    setActivePhoto((prev) => (prev + 1) % totalPhotos);
+  };
+
+  const handleCarouselKeyDown = (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      showPrevPhoto();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      showNextPhoto();
+    }
+  };
+
+  const handleCarouselPointerDown = (e) => {
+    swipeStartXRef.current = e.clientX;
+  };
+
+  const handleCarouselPointerUp = (e) => {
+    if (swipeStartXRef.current === null) return;
+    const deltaX = e.clientX - swipeStartXRef.current;
+    swipeStartXRef.current = null;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX > 0) showPrevPhoto();
+      else showNextPhoto();
+    }
   };
 
   const renderLanguageSwitch = (variant = "default") => (
@@ -557,7 +668,7 @@ function App() {
                       </div>
 
                       <figure className="opened-hero__arch-frame">
-                        <img src={PHOTOS[0]} alt={t.hero.photoAlt} />
+                        <img src={mainImg} alt="main-img" />
                       </figure>
                     </div>
                   </div>
@@ -802,20 +913,105 @@ function App() {
 
                   </h2>
 
-                  <div className="photo-grid">
-                    {PHOTOS.map((src, idx) => (
-                      <figure
-                        className={`photo-frame photo-frame--${idx}`}
-                        key={src}
-                      >
-                        <img
-                          src={src}
-                          alt={t.gallery.alts[idx]}
-                          loading="lazy"
-                        />
-                      </figure>
-                    ))}
+                  <div
+                    className="gallery-carousel"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label={t.gallery.carouselLabel}
+                    tabIndex={0}
+                    onMouseEnter={() => setCarouselPaused(true)}
+                    onMouseLeave={() => setCarouselPaused(false)}
+                    onFocus={() => setCarouselPaused(true)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setCarouselPaused(false);
+                      }
+                    }}
+                    onKeyDown={handleCarouselKeyDown}
+                    onPointerDown={handleCarouselPointerDown}
+                    onPointerUp={handleCarouselPointerUp}
+                  >
+                    <button
+                      type="button"
+                      className="carousel-nav carousel-nav--prev"
+                      onClick={showPrevPhoto}
+                      aria-label={t.gallery.prevLabel}
+                    >
+                      <ChevronLeft size={20} aria-hidden="true" />
+                    </button>
+
+                    <div className="carousel-viewport">
+                      {PHOTOS.map((src, idx) => {
+                        const offset = getCircularOffset(
+                          idx,
+                          activePhoto,
+                          totalPhotos
+                        );
+                        let slotClass = "is-hidden-right";
+                        if (offset === 0) slotClass = "is-center";
+                        else if (offset === -1) slotClass = "is-prev";
+                        else if (offset === 1) slotClass = "is-next";
+                        else if (offset < -1) slotClass = "is-hidden-left";
+
+                        const isVisible = Math.abs(offset) <= 1;
+                        const altText =
+                          t.gallery.alts[idx] ||
+                          `${t.gallery.photoAltFallback} ${idx + 1}`;
+
+                        return (
+                          <figure
+                            key={`slide-${idx}`}
+                            className={`carousel-slide ${slotClass}`}
+                            aria-hidden={!isVisible}
+                            onClick={
+                              offset === -1
+                                ? showPrevPhoto
+                                : offset === 1
+                                  ? showNextPhoto
+                                  : undefined
+                            }
+                          >
+                            <img src={src} alt={altText} loading="lazy" />
+                          </figure>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="carousel-nav carousel-nav--next"
+                      onClick={showNextPhoto}
+                      aria-label={t.gallery.nextLabel}
+                    >
+                      <ChevronRight size={20} aria-hidden="true" />
+                    </button>
                   </div>
+
+                  <div className="carousel-controls">
+                    <div
+                      className="carousel-dots"
+                      role="tablist"
+                      aria-label={t.gallery.carouselLabel}
+                    >
+                      {PHOTOS.map((_, idx) => (
+                        <button
+                          key={`dot-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={idx === activePhoto}
+                          aria-label={`${t.gallery.photoAltFallback} ${idx + 1}`}
+                          className={`carousel-dot ${idx === activePhoto ? "is-active" : ""
+                            }`}
+                          onClick={() => setActivePhoto(idx)}
+                        />
+                      ))}
+                    </div>
+                    <span className="carousel-counter" aria-live="polite">
+                      {String(activePhoto + 1).padStart(2, "0")} /{" "}
+                      {String(totalPhotos).padStart(2, "0")}
+                    </span>
+                  </div>
+
                   <p className="gallery__caption">
                     <Camera size={16} aria-hidden="true" />
                     <span>{t.gallery.caption}</span>
@@ -916,8 +1112,22 @@ function App() {
                         />
                       </div>
 
-                      <button className="submit-btn" type="submit">
-                        <span>{t.rsvp.submitBtn}</span>
+                      {submitError && (
+                        <p className="form-error" role="alert">
+                          {submitError}
+                        </p>
+                      )}
+
+                      <button
+                        className="submit-btn"
+                        type="submit"
+                        disabled={submitting}
+                      >
+                        <span>
+                          {submitting
+                            ? t.rsvp.submittingBtn
+                            : t.rsvp.submitBtn}
+                        </span>
                         <Send size={16} aria-hidden="true" />
                       </button>
                     </form>
