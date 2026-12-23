@@ -25,6 +25,7 @@ import {
   MenuFlowerSprig,
   WaxSealEmblem,
 } from "./components/BotanicalFlorals";
+import ScrollRing from "./components/ScrollRing";
 import goldLinePng from "./decor/golden-line.webp";
 import flower3Png from "./decor/flower3-decoration.webp";
 import flower4Png from "./decor/flower4-bottom.webp";
@@ -640,7 +641,7 @@ function App() {
                     </div>
                   </h1>
 
-                  <div className="opened-hero__arch-stage">
+                  <div className="opened-hero__arch-stage" data-ring-milestone="hero">
                     <MenuFlowerSprig side="left" />
 
                     <MenuFlowerSprig side="right" />
@@ -710,7 +711,7 @@ function App() {
                       loading="lazy"
                     /></div>
 
-                  <h2 className="section-heading">
+                  <h2 className="section-heading" data-ring-milestone="story">
                     {t.story.titleLine1}
                     <br />
                     <em>{t.story.titleItalic}</em>
@@ -794,6 +795,7 @@ function App() {
                           return (
                             <span
                               key={dayNum}
+                              data-ring-milestone={isWeddingDay ? "day23" : undefined}
                               className={`mini-calendar__cell ${isWeddingDay ? "is-wedding-day" : ""
                                 }`}
                               aria-current={isWeddingDay ? "date" : undefined}
@@ -893,7 +895,7 @@ function App() {
               {/* COUNTDOWN */}
               <section className="countdown section" id="countdown">
                 <div className="container">
-                  <h2 className="section-heading section-heading--light">
+                  <h2 className="section-heading section-heading--light" data-ring-milestone="countdown">
                     {t.countdown.titleLine1}
                     <br />
                     <em>{t.countdown.titleItalic}</em>
@@ -914,7 +916,7 @@ function App() {
               {/* GALLERY */}
               <section className="gallery section" id="gallery">
                 <div className="container">
-                  <h2 className="section-heading">
+                  <h2 className="section-heading" data-ring-milestone="gallery">
                     <img className="leaf"
                       src={leafPng}
                       alt='leafPng'
@@ -1037,7 +1039,7 @@ function App() {
               {/* RSVP */}
               <section className="rsvp section" id="rsvp">
                 <div className="container container--narrow">
-                  <h2 className="section-heading">
+                  <h2 className="section-heading" data-ring-milestone="rsvp">
                     {t.rsvp.titleLine1}
                     <br />
                     <em>{t.rsvp.titleItalic}</em>
@@ -1152,7 +1154,7 @@ function App() {
             </main>
 
             <footer className="footer">
-              <div className="footer__names">
+              <div className="footer__names" data-ring-milestone="footer">
                 {t.coupleNames.first} <em>{t.coupleNames.amp}</em>{" "}
                 {t.coupleNames.second}
               </div>
@@ -1170,6 +1172,7 @@ function App() {
 
 
           </div>
+          <ScrollRing active={isOpened} />
         </div>
       )}
 
