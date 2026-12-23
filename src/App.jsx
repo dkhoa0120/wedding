@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import {
   ArrowDown,
   ArrowLeft,
@@ -16,7 +17,7 @@ import {
 } from "lucide-react";
 import weddingMusicUrl from "./audio/lothuongnhau.mp3";
 import daihyImg from "./photo/daihy.png";
-import mainImg from "./photo/main-wedding.png";
+import mainImg from "./photo/main-wedding.jpg";
 import { COPY, getLocaleFromPath, getPathForLocale } from "./i18n";
 import {
   CornerFlower,
@@ -30,11 +31,19 @@ import flower4Png from "./decor/flower4-bottom.webp";
 import goldline2Png from "./decor/goldline2.webp";
 import leafPng from "./decor/leaf-decoration.webp";
 
-const PHOTOS = [
-  "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85",
-  "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85",
-];
+const weddingPhotoModules = import.meta.glob(
+  "./weddingPhoto/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  { eager: true, import: "default" }
+);
+
+const PHOTOS = Object.entries(weddingPhotoModules)
+  .sort(([pathA], [pathB]) =>
+    pathA.localeCompare(pathB, undefined, {
+      numeric: true,
+      sensitivity: "base",
+    })
+  )
+  .map(([, src]) => src);
 
 const JAN_2027_CELLS = [
   ...Array(4).fill(null),
@@ -78,6 +87,8 @@ const SHOOTING_STARS = [
 ];
 
 function App() {
+
+  preload(mainImg, { as: "image", fetchPriority: "high" });
   const [locale, setLocale] = useState(() =>
     getLocaleFromPath(window.location.pathname)
   );
@@ -813,9 +824,9 @@ function App() {
                   <div className="venue-card">
                     <div className="venue-card__media">
                       <img
-                        src={daihyImg}
+                        src='https://6b2a8e60e65dd52de1b0d946.imgix.net/sandbox/daihy.png'
                         alt={t.details.photoAlt}
-                        loading="lazy"
+
                       />
                     </div>
 
@@ -971,7 +982,11 @@ function App() {
                                   : undefined
                             }
                           >
-                            <img src={src} alt={altText} loading="lazy" />
+                            <img
+                              src={src}
+                              alt={altText}
+                              loading={Math.abs(offset) <= 2 ? "eager" : "lazy"}
+                            />
                           </figure>
                         );
                       })}
@@ -1006,10 +1021,10 @@ function App() {
                         />
                       ))}
                     </div>
-                    <span className="carousel-counter" aria-live="polite">
+                    {/* <span className="carousel-counter" aria-live="polite">
                       {String(activePhoto + 1).padStart(2, "0")} /{" "}
                       {String(totalPhotos).padStart(2, "0")}
-                    </span>
+                    </span> */}
                   </div>
 
                   <p className="gallery__caption">
