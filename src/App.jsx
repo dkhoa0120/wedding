@@ -29,12 +29,13 @@ import ScrollRing from "./components/ScrollRing";
 import goldLinePng from "./decor/golden-line.webp";
 import flower3Png from "./decor/flower3-decoration.webp";
 import flower4Png from "./decor/flower4-bottom.webp";
+import flower10Png from "./decor/flower10.webp";
 import goldline2Png from "./decor/goldline2.webp";
 import leafPng from "./decor/leaf-decoration.webp";
 
 const weddingPhotoModules = import.meta.glob(
   "./weddingPhoto/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
-  { eager: true, import: "default" }
+  { eager: true, import: "default" },
 );
 
 const PHOTOS = Object.entries(weddingPhotoModules)
@@ -42,7 +43,7 @@ const PHOTOS = Object.entries(weddingPhotoModules)
     pathA.localeCompare(pathB, undefined, {
       numeric: true,
       sensitivity: "base",
-    })
+    }),
   )
   .map(([, src]) => src);
 
@@ -88,10 +89,9 @@ const SHOOTING_STARS = [
 ];
 
 function App() {
-
   preload(mainImg, { as: "image", fetchPriority: "high" });
   const [locale, setLocale] = useState(() =>
-    getLocaleFromPath(window.location.pathname)
+    getLocaleFromPath(window.location.pathname),
   );
   const [isOpened, setIsOpened] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
@@ -294,8 +294,8 @@ function App() {
 
       const res = await fetch(
         `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(
-          msj
-        )}`
+          msj,
+        )}`,
       );
       if (!res.ok) {
         throw new Error(`Telegram request failed (${res.status})`);
@@ -399,7 +399,9 @@ function App() {
   );
 
   return (
-    <div className={`app-shell locale-${locale} ${isOpened ? "is-entered" : ""}`}>
+    <div
+      className={`app-shell locale-${locale} ${isOpened ? "is-entered" : ""}`}
+    >
       <audio
         ref={audioRef}
         src={weddingMusicUrl}
@@ -458,7 +460,13 @@ function App() {
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="emeraldFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient
+                    id="emeraldFlapGrad"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
                     <stop offset="0%" stopColor="#10201c" />
                     <stop offset="65%" stopColor="#142722" />
                     <stop offset="100%" stopColor="#1b332d" />
@@ -485,7 +493,9 @@ function App() {
                 <div className="cover__top-controls">
                   {renderLanguageSwitch("cover")}
                 </div>
-                <p className="envelope-flap__kicker">{t.cover.invitationLine}</p>
+                <p className="envelope-flap__kicker">
+                  {t.cover.invitationLine}
+                </p>
               </div>
 
               <button
@@ -584,7 +594,9 @@ function App() {
                 {t.monogram}
               </a>
 
-              <div className="topbar__right">{renderLanguageSwitch("topbar")}</div>
+              <div className="topbar__right">
+                {renderLanguageSwitch("topbar")}
+              </div>
             </header>
 
             <main>
@@ -623,7 +635,9 @@ function App() {
                     className="opened-hero__header"
                   >
                     <div className="opened-hero__person-col">
-                      <span className="opened-hero__role">{t.hero.groomRole}</span>
+                      <span className="opened-hero__role">
+                        {t.hero.groomRole}
+                      </span>
                       <strong className="opened-hero__person">
                         {t.hero.groomName}
                       </strong>
@@ -634,20 +648,28 @@ function App() {
                     </div>
 
                     <div className="opened-hero__person-col">
-                      <span className="opened-hero__role">{t.hero.brideRole}</span>
+                      <span className="opened-hero__role">
+                        {t.hero.brideRole}
+                      </span>
                       <strong className="opened-hero__person">
                         {t.hero.brideName}
                       </strong>
                     </div>
                   </h1>
 
-                  <div className="opened-hero__arch-stage" data-ring-milestone="hero">
+                  <div
+                    className="opened-hero__arch-stage"
+                    data-ring-milestone="hero"
+                  >
                     <MenuFlowerSprig side="left" />
 
                     <MenuFlowerSprig side="right" />
 
                     <div className="opened-hero__arch-box">
-                      <div className="opened-hero__arc-caption" aria-hidden="true">
+                      <div
+                        className="opened-hero__arc-caption"
+                        aria-hidden="true"
+                      >
                         <svg
                           className="opened-hero__arc-svg"
                           viewBox="0 0 380 165"
@@ -703,13 +725,14 @@ function App() {
               {/* STORY */}
               <section className="story section" id="story">
                 <div className="container container--narrow">
-
                   <div className="golden-line-container">
-                    <img className="flower3"
+                    <img
+                      className="flower3"
                       src={flower3Png}
-                      alt='flower3Png'
+                      alt="flower3Png"
                       loading="lazy"
-                    /></div>
+                    />
+                  </div>
 
                   <h2 className="section-heading" data-ring-milestone="story">
                     {t.story.titleLine1}
@@ -724,22 +747,87 @@ function App() {
                 </div>
 
                 <div className="golden-line-container">
-                  <img className="golden-line2"
+                  <img
+                    className="golden-line2"
                     src={goldline2Png}
-                    alt='goldline2Png'
+                    alt="goldline2Png"
                     loading="lazy"
-                  /></div>
+                  />
+                </div>
+
+
               </section>
+
+
+              <div className="container morning-timeline" data-ring-milestone="morning">
+                <img
+                  className="morning-timeline__flower"
+                  src={flower10Png}
+                  alt="flw10"
+                  aria-hidden="true"
+                  loading="lazy"
+                />
+                <div className="morning-timeline__intro">
+                  <h3 className="morning-timeline__heading">
+                    {t.details.morningTimeline.title}
+                  </h3>
+                  <p className="morning-timeline__subtitle">
+                    {t.dateShort} · {t.details.morningTimeline.subtitle}
+                  </p>
+                </div>
+
+                <ol className="morning-timeline__list">
+                  {t.details.morningTimeline.steps.map((step) => (
+                    <li className="morning-timeline__item" key={step.id}>
+                      <time className="morning-timeline__time">
+                        {step.time}
+                      </time>
+                      <div className="morning-timeline__content">
+                        <h4 className="morning-timeline__event">
+                          {step.title}
+                        </h4>
+                        {step.detail && (
+                          step.id === "gather" ?
+
+                            <a
+                              className="morning-timeline__detail__hover"
+                              href="https://www.google.com/maps/place/85+%C4%90%C6%B0%E1%BB%9Dng+S%E1%BB%91+8,+Ph%C3%BA+L%C3%A2m,+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam/@10.7534962,106.6237252,17z/data=!3m1!4b1!4m6!3m5!1s0x31752c2a4adfb597:0xd46df0c879115677!8m2!3d10.7534909!4d106.6263001!16s%2Fg%2F11j8gyhn8m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <span>{step.detail}</span>
+                              <ArrowUpRight size={15} aria-hidden="true" />
+                            </a>
+                            : <p className="morning-timeline__detail">
+                              {step.detail}
+                            </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="golden-line-container">
+                <img
+                  className="golden-line2"
+                  src={goldline2Png}
+                  alt="goldline2Png"
+                  loading="lazy"
+                />
+              </div>
+
 
               {/* DETAILS: WEDDING TIME + MINI CALENDAR + VENUE */}
               <section className="details section" id="details">
                 <div className="golden-line-container ">
-                  <img className="golden-line"
+                  <img
+                    className="golden-line"
                     src={goldLinePng}
-                    alt='goldLinePng'
+                    alt="goldLinePng"
                     loading="lazy"
-                  /></div>
-
+                  />
+                </div>
 
                 <div className="container details__layout">
                   {/* Editorial Time & Calendar Column (matching reference screenshot) */}
@@ -753,18 +841,26 @@ function App() {
                       <span className="schedule-date-row__side">
                         {t.details.weekday}
                       </span>
-                      <span className="schedule-date-row__divider" aria-hidden="true" />
+                      <span
+                        className="schedule-date-row__divider"
+                        aria-hidden="true"
+                      />
                       <strong className="schedule-date-row__day">
                         {t.details.day}
                       </strong>
-                      <span className="schedule-date-row__divider" aria-hidden="true" />
+                      <span
+                        className="schedule-date-row__divider"
+                        aria-hidden="true"
+                      />
                       <span className="schedule-date-row__side">
                         {t.details.month}
                       </span>
                     </div>
 
                     <p className="schedule-card__year">{t.details.year}</p>
-                    <p className="schedule-card__lunar">{t.details.lunarNote}</p>
+                    <p className="schedule-card__lunar">
+                      {t.details.lunarNote}
+                    </p>
 
                     <div className="schedule-card__ceremony">
                       <span>{t.details.ceremonyLabel}</span>
@@ -795,7 +891,9 @@ function App() {
                           return (
                             <span
                               key={dayNum}
-                              data-ring-milestone={isWeddingDay ? "day23" : undefined}
+                              data-ring-milestone={
+                                isWeddingDay ? "day23" : undefined
+                              }
                               className={`mini-calendar__cell ${isWeddingDay ? "is-wedding-day" : ""
                                 }`}
                               aria-current={isWeddingDay ? "date" : undefined}
@@ -814,7 +912,9 @@ function App() {
                                   />
                                 </svg>
                               )}
-                              <span className="mini-calendar__num">{dayNum}</span>
+                              <span className="mini-calendar__num">
+                                {dayNum}
+                              </span>
                             </span>
                           );
                         })}
@@ -825,11 +925,7 @@ function App() {
                   {/* Venue & Photo Column */}
                   <div className="venue-card">
                     <div className="venue-card__media">
-                      <img
-                        src='https://6b2a8e60e65dd52de1b0d946.imgix.net/sandbox/daihy.png'
-                        alt={t.details.photoAlt}
-
-                      />
+                      <img src={daihyImg} alt={t.details.photoAlt} />
                     </div>
 
                     <div className="venue-card__body">
@@ -884,18 +980,17 @@ function App() {
                   </div>
                 </div>
 
-                <div className="golden-line-container">
-                  <img className="golden-line2"
-                    src={goldline2Png}
-                    alt='goldline2Png'
-                    loading="lazy"
-                  /></div>
+
               </section>
+
 
               {/* COUNTDOWN */}
               <section className="countdown section" id="countdown">
                 <div className="container">
-                  <h2 className="section-heading section-heading--light" data-ring-milestone="countdown">
+                  <h2
+                    className="section-heading section-heading--light"
+                    data-ring-milestone="countdown"
+                  >
                     {t.countdown.titleLine1}
                     <br />
                     <em>{t.countdown.titleItalic}</em>
@@ -917,13 +1012,13 @@ function App() {
               <section className="gallery section" id="gallery">
                 <div className="container">
                   <h2 className="section-heading" data-ring-milestone="gallery">
-                    <img className="leaf"
+                    <img
+                      className="leaf"
                       src={leafPng}
-                      alt='leafPng'
+                      alt="leafPng"
                       loading="lazy"
                     />
                     {t.gallery.titleLine1} <em>{t.gallery.titleItalic}</em>
-
                   </h2>
 
                   <div
@@ -958,7 +1053,7 @@ function App() {
                         const offset = getCircularOffset(
                           idx,
                           activePhoto,
-                          totalPhotos
+                          totalPhotos,
                         );
                         let slotClass = "is-hidden-right";
                         if (offset === 0) slotClass = "is-center";
@@ -1047,7 +1142,11 @@ function App() {
                   <p className="rsvp__note">{t.rsvp.note}</p>
 
                   {sent ? (
-                    <div className="rsvp-success" role="status" aria-live="polite">
+                    <div
+                      className="rsvp-success"
+                      role="status"
+                      aria-live="polite"
+                    >
                       <CheckCircle2 size={36} aria-hidden="true" />
                       <h3>{t.rsvp.successTitle}</h3>
                       <p>
@@ -1098,7 +1197,9 @@ function App() {
 
                         {form.attendance === "yes" && (
                           <div className="form-field">
-                            <label htmlFor="rsvp-guests">{t.rsvp.guestsLabel}</label>
+                            <label htmlFor="rsvp-guests">
+                              {t.rsvp.guestsLabel}
+                            </label>
                             <select
                               id="rsvp-guests"
                               value={form.guests}
@@ -1117,7 +1218,9 @@ function App() {
                       </div>
 
                       <div className="form-field">
-                        <label htmlFor="rsvp-message">{t.rsvp.messageLabel}</label>
+                        <label htmlFor="rsvp-message">
+                          {t.rsvp.messageLabel}
+                        </label>
                         <textarea
                           id="rsvp-message"
                           rows="3"
@@ -1141,9 +1244,7 @@ function App() {
                         disabled={submitting}
                       >
                         <span>
-                          {submitting
-                            ? t.rsvp.submittingBtn
-                            : t.rsvp.submitBtn}
+                          {submitting ? t.rsvp.submittingBtn : t.rsvp.submitBtn}
                         </span>
                         <Send size={16} aria-hidden="true" />
                       </button>
@@ -1162,15 +1263,17 @@ function App() {
               <span className="footer__date">{t.dateShort}</span>
 
               <div className="golden-line-container">
-                <img className="flower4"
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                <img
+                  className="flower4"
+                  onClick={() =>
+                    window.scrollTo({ top: 0, behavior: "smooth" })
+                  }
                   src={flower4Png}
-                  alt='flower4Png'
+                  alt="flower4Png"
                   loading="lazy"
-                /></div>
+                />
+              </div>
             </footer>
-
-
           </div>
           <ScrollRing active={isOpened} />
         </div>

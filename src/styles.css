@@ -120,7 +120,8 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.1em;
   cursor: pointer;
-  transition: background-color 220ms var(--ease-folio),
+  transition:
+    background-color 220ms var(--ease-folio),
     color 220ms var(--ease-folio);
 }
 
@@ -242,7 +243,8 @@ textarea {
       var(--pine-main) 58%,
       var(--pine-deep) 100%);
   color: var(--ivory-ground);
-  transition: opacity 420ms var(--ease-folio),
+  transition:
+    opacity 420ms var(--ease-folio),
     transform 420ms var(--ease-folio);
 }
 
@@ -277,7 +279,8 @@ textarea {
   height: clamp(188px, 28vh, 245px);
   z-index: 5;
   transform-origin: top center;
-  transition: transform 440ms var(--ease-folio),
+  transition:
+    transform 440ms var(--ease-folio),
     opacity 380ms var(--ease-folio);
 }
 
@@ -339,7 +342,8 @@ textarea {
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 12px 22px rgba(8, 17, 14, 0.55));
-  transition: transform 360ms var(--ease-folio),
+  transition:
+    transform 360ms var(--ease-folio),
     filter 360ms var(--ease-folio);
 }
 
@@ -567,7 +571,8 @@ textarea {
   letter-spacing: 0.08em;
   box-shadow: var(--shadow-seal);
   cursor: pointer;
-  transition: background-color 240ms var(--ease-folio),
+  transition:
+    background-color 240ms var(--ease-folio),
     color 240ms var(--ease-folio),
     transform 240ms var(--ease-folio);
 }
@@ -643,7 +648,8 @@ textarea {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 200ms var(--ease-folio),
+  transition:
+    border-color 200ms var(--ease-folio),
     background-color 200ms var(--ease-folio);
 }
 
@@ -786,7 +792,8 @@ textarea {
   border-radius: 999px 999px 14px 14px;
   overflow: hidden;
   border: 4px solid var(--ivory-ground);
-  box-shadow: 0 22px 48px -18px rgba(19, 38, 33, 0.35),
+  box-shadow:
+    0 22px 48px -18px rgba(19, 38, 33, 0.35),
     0 0 0 1px rgba(184, 153, 94, 0.55);
   background-color: var(--pine-surface);
 }
@@ -870,7 +877,6 @@ textarea {
   width: 5%;
   height: 10%;
 }
-
 
 .flower3 {
   width: 30%;
@@ -977,7 +983,8 @@ textarea {
   font-weight: 600;
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: background-color 220ms var(--ease-folio),
+  transition:
+    background-color 220ms var(--ease-folio),
     transform 220ms var(--ease-folio);
 }
 
@@ -1178,6 +1185,142 @@ textarea {
   color: var(--pine-main);
 }
 
+.morning-timeline {
+  --timeline-axis-width: 36px;
+  position: relative;
+  /* max-width: 900px; */
+  /* margin-top: clamp(56px, 8vw, 88px); */
+  margin-right: auto;
+  margin-left: auto;
+  padding-top: clamp(34px, 5vw, 56px);
+  border-top: 1px solid rgba(184, 153, 94, 0.45);
+  font-family: var(--font-body);
+}
+
+.morning-timeline__flower {
+  position: absolute;
+  top: 52%;
+  left: 10px;
+  z-index: 0;
+  width: clamp(124px, 18vw, 208px);
+  max-height: 320px;
+  object-fit: contain;
+  opacity: 0.86;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.morning-timeline__intro {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.morning-timeline__heading {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--pine-main);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.morning-timeline__subtitle {
+  font-family: var(--font-display);
+  margin: 12px 0 0;
+  color: var(--pine-muted-on-ivory);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.morning-timeline__list {
+  font-family: var(--font-display);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0;
+  margin: clamp(24px, 4vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.morning-timeline__list::before {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  width: 1px;
+  background-color: rgba(184, 153, 94, 0.68);
+  content: "";
+}
+
+.morning-timeline__item {
+  position: relative;
+  font-family: var(--font-display);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--timeline-axis-width) minmax(0,
+      1fr);
+  align-items: start;
+  padding: 18px 0;
+}
+
+.morning-timeline__item::before {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--ivory-ground);
+  border-radius: 50%;
+  background-color: var(--gold-on-ivory);
+  box-shadow: 0 0 0 1px var(--gold-on-ivory);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.morning-timeline__time {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  padding: 0 24px 0 0;
+  color: var(--gold-on-ivory);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.morning-timeline__content {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+  padding-left: 24px;
+}
+
+.morning-timeline__event {
+  margin: 4px 0 0;
+  color: var(--pine-main);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.morning-timeline__detail {
+  margin: 3px 0 0;
+  color: var(--pine-muted-on-ivory);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.morning-timeline__detail__hover {
+  margin: 3px 0 0;
+  color: var(--pine-muted-on-ivory);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
 /* Mini Calendar Card */
 .mini-calendar {
   max-width: 390px;
@@ -1327,7 +1470,8 @@ textarea {
   color: var(--pine-main);
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 200ms var(--ease-folio),
+  transition:
+    background-color 200ms var(--ease-folio),
     color 200ms var(--ease-folio);
 }
 
@@ -1414,7 +1558,8 @@ textarea {
   background-color: var(--ivory-card);
   transform-origin: center center;
   will-change: transform, opacity;
-  transition: transform 980ms var(--ease-silk),
+  transition:
+    transform 980ms var(--ease-silk),
     opacity 860ms var(--ease-silk),
     box-shadow 860ms var(--ease-silk),
     filter 860ms var(--ease-silk);
@@ -1494,7 +1639,8 @@ textarea {
   place-items: center;
   cursor: pointer;
   box-shadow: 0 10px 24px -8px rgba(19, 38, 33, 0.45);
-  transition: background-color 220ms var(--ease-folio),
+  transition:
+    background-color 220ms var(--ease-folio),
     border-color 220ms var(--ease-folio),
     color 220ms var(--ease-folio);
 }
@@ -1537,7 +1683,8 @@ textarea {
   border: 1px solid var(--gold-on-ivory);
   background-color: transparent;
   cursor: pointer;
-  transition: width 520ms var(--ease-silk),
+  transition:
+    width 520ms var(--ease-silk),
     background-color 480ms var(--ease-silk);
 }
 
@@ -1632,7 +1779,8 @@ textarea {
   background-color: var(--ivory-card);
   color: var(--pine-main);
   font-size: 15px;
-  transition: border-color 180ms var(--ease-folio),
+  transition:
+    border-color 180ms var(--ease-folio),
     background-color 180ms var(--ease-folio);
 }
 
@@ -1661,7 +1809,8 @@ textarea {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 220ms var(--ease-folio),
+  transition:
+    background-color 220ms var(--ease-folio),
     color 220ms var(--ease-folio),
     transform 220ms var(--ease-folio);
 }
@@ -1735,7 +1884,7 @@ textarea {
 
 /* Footer */
 .footer {
-  padding: 64px 24px 72px;
+  padding: 62px 24px 50px;
   text-align: center;
   background-color: var(--pine-deep);
   color: var(--ivory-ground);
@@ -1775,8 +1924,6 @@ textarea {
   margin-top: 24px;
 }
 
-
-
 /* Music Floating Button */
 .music-fab {
   position: fixed;
@@ -1793,7 +1940,8 @@ textarea {
   place-items: center;
   box-shadow: var(--shadow-seal);
   cursor: pointer;
-  transition: background-color 200ms var(--ease-folio),
+  transition:
+    background-color 200ms var(--ease-folio),
     transform 200ms var(--ease-folio);
 }
 
@@ -1824,6 +1972,12 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  .morning-timeline__flower {
+    left: 0;
+    width: 86px;
+    /* opacity: 0.16; */
+  }
+
   .cover {
     padding: 215px 20px 68px;
   }
@@ -1997,7 +2151,8 @@ textarea {
     padding: 122px 96px 24px;
     border-radius: 22px;
     border: 1px solid rgba(184, 153, 94, 0.56);
-    box-shadow: 0 34px 96px rgba(0, 0, 0, 0.88),
+    box-shadow:
+      0 34px 96px rgba(0, 0, 0, 0.88),
       0 0 0 1px rgba(184, 153, 94, 0.16);
   }
 
@@ -2119,7 +2274,8 @@ textarea {
       rgba(184, 153, 94, 0) 74%);
   opacity: 0.25;
   transform: scale(0.85);
-  transition: opacity 380ms var(--ease-folio),
+  transition:
+    opacity 380ms var(--ease-folio),
     transform 460ms var(--ease-folio);
 }
 

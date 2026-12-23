@@ -70,6 +70,49 @@ export const COPY = {
       venueSub: "156 Lý Chiêu Hoàng, Phường Bình Phú, TP. Hồ Chí Minh",
       welcomeNote: "Đón khách từ 17:30 · Khai tiệc lúc 18:00",
       mapBtn: "Xem chỉ đường trên bản đồ",
+      morningTimeline: {
+        title: "Lễ vu quy",
+        subtitle: "Buổi sáng · Nhà chú rể",
+        steps: [
+          {
+            id: "gather",
+            time: "7:40",
+            title: "Có mặt tại nhà chú rể",
+            detail: "Nhà chú rể · [xem địa chỉ]",
+          },
+          {
+            id: "depart",
+            time: "8:10",
+            title: "Khởi hành sang nhà cô dâu",
+            detail: "",
+          },
+          {
+            id: "arrive",
+            time: "9:00",
+            title: "Có mặt tại nhà cô dâu",
+            detail: "Nhà cô dâu ",
+          },
+          {
+            id: "ceremony",
+            time: "9:00",
+            title: "Làm lễ tại nhà cô dâu",
+            detail:
+              "Thời lượng dự kiến 1–1,5 giờ · kết thúc khoảng 10:00–10:30",
+          },
+          {
+            id: "return",
+            time: "11:00–11:15",
+            title: "Dự kiến về đến nhà chú rể",
+            detail: "",
+          },
+          {
+            id: "lunch",
+            time: "11:30",
+            title: "Khai tiệc trưa tại nhà chú rể",
+            detail: "Nhà chú rể ",
+          },
+        ],
+      },
     },
     countdown: {
       titleLine1: "Đếm ngược đến",
@@ -155,7 +198,8 @@ export const COPY = {
       brideName: "NGÂN",
       arcText: "永遠の愛を誓って",
       photoAlt: "幸せな笑顔で乾杯する新郎新婦",
-      subline: "大切な皆様とともに、この特別な日を祝えますことを心より願っております",
+      subline:
+        "大切な皆様とともに、この特別な日を祝えますことを心より願っております",
       rsvpCta: "ご出欠を返信する",
     },
     story: {
@@ -183,6 +227,48 @@ export const COPY = {
       venueSub: "156 Lý Chiêu Hoàng, Phường Bình Phú, ホーチミン市（ベトナム）",
       welcomeNote: "受付開始 17:30 · 開宴 18:00",
       mapBtn: "Googleマップで場所を見る",
+      morningTimeline: {
+        title: "ベトナムの結婚儀式",
+        subtitle: "午前 · 新郎宅",
+        steps: [
+          {
+            id: "gather",
+            time: "7:40",
+            title: "新郎宅に集合",
+            detail: "新郎宅 · [タップして住所を見る]",
+          },
+          {
+            id: "depart",
+            time: "8:10",
+            title: "新婦宅へ出発",
+            detail: "",
+          },
+          {
+            id: "arrive",
+            time: "9:00",
+            title: "新婦宅に到着",
+            detail: "新婦宅 ",
+          },
+          {
+            id: "ceremony",
+            time: "9:00",
+            title: "新婦宅にて儀式",
+            detail: "所要時間の目安 1～1.5時間 · 終了予定 10:00～10:30",
+          },
+          {
+            id: "return",
+            time: "11:00–11:15",
+            title: "新郎宅へ到着予定",
+            detail: "",
+          },
+          {
+            id: "lunch",
+            time: "11:30",
+            title: "新郎宅にて昼食会",
+            detail: "新郎宅 ",
+          },
+        ],
+      },
     },
     countdown: {
       titleLine1: "幸せな一日への",

@@ -38,6 +38,19 @@ function getMilestonePose(key, isMobile, vw) {
         rotZ: 0,
         turns: 1,
       };
+
+    case "morning":
+      return {
+        offsetX: isMobile ? -vw * 0.34 : -Math.min(250, vw * 0.22),
+        offsetY: -12,
+        scale: isMobile ? 0.48 : 0.62,
+
+        rotX: 0.65,
+        rotY: 0.45,
+        rotZ: -0.15,
+
+        turns: 1,
+      };
     case "story":
       return {
         offsetX: isMobile ? -vw * 0.34 : -Math.min(250, vw * 0.22),
@@ -95,7 +108,7 @@ function getMilestonePose(key, isMobile, vw) {
         offsetX: 0,
         offsetY: -16,
         scale: isMobile ? 0.48 : 0.58,
-        rotX: 0.08,
+        rotX: Math.PI / 2, // Nhẫn nằm ngang
         rotY: 0,
         rotZ: 0,
         turns: 1,
@@ -106,6 +119,7 @@ function getMilestonePose(key, isMobile, vw) {
 const MILESTONE_ORDER = [
   "hero",
   "story",
+  "morning",
   "day23",
   "countdown",
   "gallery",
